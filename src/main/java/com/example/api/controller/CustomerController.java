@@ -30,11 +30,15 @@ public class CustomerController {
     public ResponseEntity<Customer> getCustomer(@PathVariable Integer id) {
         return null;
     }
+    //
+    //    form data (multipartfile) sử dụng @ModelAttribute
 
     // api thêm mới
     @PostMapping
     public ResponseEntity<DataResponse<Customer>> createCustomer(@Valid @RequestBody CustomerDto customer) { // dùng ánh xạ dữ liệu dạng json gửi trong body của request vao đối tượng customer
         Customer newCustomer = customerService.addCustomer(customer);
+//        DataResponse<Customer> response = new DataResponse<Customer>();
+//        response.setData(newCustomer);
         DataResponse<Customer> response = DataResponse.<Customer>builder() // do @Builder tạo
                 .success(true)
                 .message("Customer added successfully")
