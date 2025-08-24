@@ -37,4 +37,37 @@ public class CustomerServiceImpl implements ICustomerService {
         }
         customerRepository.deleteById(id);
     }
+
+    @Override
+    public Customer findCustomerById(Long id) throws NotFoundException {
+        return customerRepository.findById(id).orElseThrow(() -> new NotFoundException("Customer with id : " +id + " not found"));
+    }
+
+    @Override
+    public Customer updateCustomer(Long id, CustomerDto request) throws NotFoundException {
+        Customer entity =customerRepository.findById(id).orElseThrow(() -> new NotFoundException("Customer with id : " +id + " not found"));
+        copyNonNullProperties(request,entity);
+        return customerRepository.save(entity);
+    }
+    private void copyNonNullProperties(CustomerDto source, Customer target) {
+        if (source.getFirstName() != null) {
+            target.setFirstName(source.getFirstName());
+        }
+        if (source.getLastName() != null) {
+            target.setLastName(source.getLastName());
+        }
+        if (source.getEmail() != null) {
+            target.setEmail(source.getEmail());
+        }
+        if (source.getPhone() != null) {
+            target.setPhone(source.getPhone());
+        }
+        if (source.getBirthDate() != null) {
+            target.setBirthDate(source.getBirthDate());
+        }
+        if (source.getSex() != null) {
+            target.setSex(source.getSex());
+        }
+    }
 }
+

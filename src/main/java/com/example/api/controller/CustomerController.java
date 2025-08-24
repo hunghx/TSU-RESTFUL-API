@@ -9,11 +9,11 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/customers") // đường dẫn chung cho tất cả các api (method) của khách hàng
@@ -27,32 +27,19 @@ public class CustomerController {
     }
     // api lấy theo id
     @GetMapping("/{id}")
-    public ResponseEntity<Customer> getCustomer(@PathVariable Integer id) {
-        return null;
+    public ResponseEntity<Customer> getCustomer(@PathVariable Long id) throws NotFoundException {
+        return new ResponseEntity<>(customerService.findCustomerById(id), HttpStatus.OK);
     }
-    //
-    //    form data (multipartfile) sử dụng @ModelAttribute
-
     // api thêm mới
     @PostMapping
-    public ResponseEntity<DataResponse<Customer>> createCustomer(@Valid @RequestBody CustomerDto customer) { // dùng ánh xạ dữ liệu dạng json gửi trong body của request vao đối tượng customer
-        Customer newCustomer = customerService.addCustomer(customer);
-//        DataResponse<Customer> response = new DataResponse<Customer>();
-//        response.setData(newCustomer);
-        DataResponse<Customer> response = DataResponse.<Customer>builder() // do @Builder tạo
-                .success(true)
-                .message("Customer added successfully")
-                .data(newCustomer)
-                .error(null)
-                .timestamp(LocalDateTime.now())
-                .build();
-        return new ResponseEntity<>(response, HttpStatus.CREATED); // 201 (CREATED) : tạo mới thành công
+    public ResponseEntity<Customer> createCustomer(@Valid @RequestBody CustomerDto customer) { // dùng ánh xạ dữ liệu dạng json gửi trong body của request vào đối tượng customer
+        return new ResponseEntity<>(customerService.addCustomer(customer), HttpStatus.CREATED); // 201 (CREATED) : tạo mới thành công
     }
 
     // api cập nhât
     @PutMapping("/{id}")
-    public ResponseEntity<Customer> updateCustomer(@PathVariable long id, @RequestBody Customer customer) {
-        return null;
+    public ResponseEntity<Customer> updateCustomer(@PathVariable long id, @RequestBody CustomerDto customer) throws NotFoundException {
+        return new ResponseEntity<>(customerService.updateCustomer(id, customer), HttpStatus.OK);
     }
     // api xóa
     @DeleteMapping("/{id}")
@@ -61,3 +48,5 @@ public class CustomerController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT); // 204(No-content) xóa thành công nhưng ko có nội dung trả vể
     }
 }
+
+

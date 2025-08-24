@@ -15,6 +15,5 @@ public class DataResponse <T> {
     private Object error;
     private LocalDateTime timestamp;
 
-    public DataResponse() {
-    }
+
 }

@@ -10,4 +10,6 @@ public interface ICustomerService {
     List<Customer> getCustomers();
     Customer addCustomer(CustomerDto request);
     void deleteCustomer(Long id) throws NotFoundException;
+    Customer findCustomerById(Long id) throws NotFoundException;
+    Customer updateCustomer(Long id, CustomerDto request) throws NotFoundException;
 }
